@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" width="430" height="120" role="img" aria-label="GeoBolivia">
+  <title>GeoBolivia</title>
+  <defs>
+    <clipPath id="pin"><path d="M50 4C27 4 10 21 10 43c0 29 40 73 40 73s40-44 40-73C90 21 73 4 50 4z"/></clipPath>
+    <clipPath id="ring"><circle cx="50" cy="43" r="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#pin)">
+    <rect x="0" y="0" width="100" height="42" fill="#D52B1E"/>
+    <rect x="0" y="42" width="100" height="37" fill="#F9E300"/>
+    <rect x="0" y="79" width="100" height="45" fill="#007934"/>
+  </g>
+  <circle cx="50" cy="43" r="22" fill="#fff"/>
+  <g clip-path="url(#ring)">
+    <path d="M24 66 40 36l7 10 9-18 22 38z" fill="#0B1F3A"/>
+  </g>
+  <text x="118" y="70" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1"><tspan fill="#0B1F3A">Geo</tspan><tspan fill="#007934">Bolivia</tspan></text>
+  <text x="121" y="98" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="6" fill="#6B7280">GEOPORTAL</text>
+</svg>

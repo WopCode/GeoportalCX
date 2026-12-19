@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="app/static/brand/logo.png" alt="GeoBolivia" width="420">
+</p>
+
 # 🌎 GeoBolivia
 
 **Geoportal de Bolivia**: un mapa interactivo para explorar lugares del país y una galería de imágenes organizada por departamento.
