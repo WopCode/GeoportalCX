@@ -1,8 +1,16 @@
-
-.env.local
-env
+# entornos virtuales
 env/
 venv/
-.env
+.venv/
+
+# python
 __pycache__/
-__pycache__
+*.py[cod]
+
+# configuracion local / secretos
+.env
+.env.local
+
+# imagenes subidas por usuarios (las de ejemplo viven en app/static/image)
+app/static/uploads/*
+!app/static/uploads/.gitkeep
