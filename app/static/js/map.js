@@ -1,44 +1,70 @@
-require(["esri/config","esri/Map", "esri/views/MapView"], function (esriConfig,Map, MapView) {
-    esriConfig.apiKey = "AAPK5c5a8ece12214f40bc6e26716c031b6bxdGRfHT0VxMHAIp2xDtb2PDhsj3ASGxazyLElM3-0uo-8VXSftrtTHi6EWYCNcIy";
+/* Mapa de Bolivia (Leaflet): un marcador por lugar, con las imagenes de ese lugar. */
+(function () {
+    const el = document.getElementById('mapid');
+    if (!el) return;
 
-    const map = new Map({
-      basemap: "arcgis-topographic" // Basemap layer service
+    const lugares = JSON.parse(el.dataset.lugares || '[]');
+    const map = L.map(el).setView([-16.13, -64.534], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 15,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    const icon = L.icon({
+        iconUrl: el.dataset.icon,
+        iconSize: [60, 60],
+        iconAnchor: [30, 60],
+        popupAnchor: [0, -55]
     });
 
-    const view = new MapView({
-      map: map,
-      center: [-118.805, 34.027], // Longitude, latitude
-      zoom: 13, // Zoom level
-      container: "viewDiv" // Div element
+    function crearPopup(lugar) {
+        const caja = document.createElement('div');
+        const titulo = document.createElement('strong');
+        titulo.textContent = lugar.etiqueta;
+        caja.appendChild(titulo);
+
+        if (!lugar.imagenes.length) {
+            const vacio = document.createElement('p');
+            vacio.className = 'mb-0 text-muted';
+            vacio.textContent = 'Aún no hay imágenes en este lugar.';
+            caja.appendChild(vacio);
+            return caja;
+        }
+        lugar.imagenes.forEach(function (img) {
+            const enlace = document.createElement('a');
+            enlace.href = img.url;
+            enlace.title = img.titulo;
+            const miniatura = document.createElement('img');
+            miniatura.src = img.src;
+            miniatura.alt = img.titulo;
+            miniatura.style.cssText = 'width:90px;height:70px;object-fit:cover;margin:4px 4px 0 0;border-radius:4px';
+            enlace.appendChild(miniatura);
+            caja.appendChild(enlace);
+        });
+        return caja;
+    }
+
+    const marcadores = {};
+    lugares.forEach(function (lugar) {
+        marcadores[lugar.id] = L.marker([lugar.lat, lugar.lng], { icon: icon, title: lugar.etiqueta })
+            .addTo(map)
+            .bindPopup(crearPopup(lugar));
     });
-  });
 
-/* leaflef */
-let myMap = L.map('mapid').setView([-16.130,-64.534], 7)
+    const selector = document.getElementById('select-location');
+    if (selector) {
+        selector.addEventListener('change', function (e) {
+            const lugar = lugares.find(function (l) { return String(l.id) === e.target.value; });
+            if (!lugar) return;
+            map.flyTo([lugar.lat, lugar.lng], 11);
+            marcadores[lugar.id].openPopup();
+        });
+    }
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-	maxZoom: 15,
-}).addTo(myMap);
-
-let iconMarker = L.icon({
-    iconUrl: 'static/image/icons.png',
-    iconSize: [60, 60],
-    iconAnchor: [30, 60]
-})
-
-let marker2 = L.marker([-14.442222, -67.528333], { icon: iconMarker }).addTo(myMap)
-let marker3 = L.marker([-14.85195, -66.74954], { icon: iconMarker }).addTo(myMap)
-let marker4 = L.marker([-15.77305, -68.64973], { icon: iconMarker }).addTo(myMap)
-let marker5 = L.marker([-15.1812827,-68.9974937], { icon: iconMarker }).addTo(myMap)
-
-myMap.doubleClickZoom.disable()
-myMap.on('dblclick', e => {
-  let latLng = myMap.mouseEventToLatLng(e.originalEvent);
-
-  L.marker([latLng.lat, latLng.lng], { icon: iconMarker }).addTo(myMap)
-})
-
-document.getElementById("select-location").addEventListener('change', function(e){
-    coords = e.target.value.split(","),
-    myMap.flyTo(coords, 13)
-});
+    // Doble clic: marcador temporal (no se guarda)
+    map.doubleClickZoom.disable();
+    map.on('dblclick', function (e) {
+        L.marker(e.latlng, { icon: icon }).addTo(map);
+    });
+})();

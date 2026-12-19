@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
 
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin=""/>
+{% endblock %}
+
 {% block body %}
 
 <div class="container">
@@ -20,18 +24,19 @@
             <div class="container">
                 <div class="row">
                     <div class="col-sm-4">
-                        <select class="form-select" aria-label="Default select example" name="select-location" id="select-location">
-                            <option selected>Seleccione un lugar</option>
-                            <option value="-14.442222, -67.528333">Beni: Rurrenabaque</option>
-                            <option value="-14.85195, -66.74954">Beni: San Borja</option>
-                            <option value="-15.2166, -69.0442">La Paz: Charazani</option>
-                            <option value="-15.77305, -68.64973">La Paz: Sorata</option>
+                        <select class="form-select" aria-label="Seleccione un lugar" id="select-location">
+                            <option value="" selected>Seleccione un lugar</option>
+                            {% for l in lugares %}
+                            <option value="{{ l.id }}">{{ l.etiqueta }}{% if l.imagenes %} ({{ l.imagenes|length }}){% endif %}</option>
+                            {% endfor %}
                         </select>
                     </div>
                 </div>
             </div>
             <br>
-            <div id="mapid"></div>
+            <div id="mapid"
+                 data-lugares='{{ lugares | tojson }}'
+                 data-icon="{{ url_for('static', filename='image/icons.png') }}"></div>
         </div>
     </div>
 </div>
@@ -63,4 +68,9 @@
     <br>
     <br>
 </main>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
 {% endblock %}

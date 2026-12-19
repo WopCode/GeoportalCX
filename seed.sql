@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 INSERT IGNORE INTO lugar (departamento, nombre, lat, lng) VALUES
 ('Beni', 'Rurrenabaque', -14.442222, -67.528333),
 ('Beni', 'San Borja', -14.851950, -66.749540),
