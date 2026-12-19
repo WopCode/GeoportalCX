@@ -1,7 +1,11 @@
+import os
+
 import pymysql
 
+
 def obtener_conexion():
-    return pymysql.connect(host='localhost',
-                            user=,
-                            password=',
-                            db='iasgeo')
+    return pymysql.connect(host=os.environ.get('DB_HOST', 'localhost'),
+                           port=int(os.environ.get('DB_PORT', 3306)),
+                           user=os.environ.get('DB_USER', 'root'),
+                           password=os.environ.get('DB_PASSWORD', ''),
+                           db=os.environ.get('DB_NAME', 'iasgeo'))

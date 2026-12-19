@@ -1,5 +1,4 @@
 from bd import obtener_conexion
-from index import image
 
 def inser(titulo, ciudad, image, descripcion):
     conexion = obtener_conexion()

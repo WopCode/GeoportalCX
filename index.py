@@ -1,6 +1,5 @@
 from logging import debug
 import os
-import cv2
 from flask import Flask, app, render_template, request, redirect, flash, url_for, send_from_directory
 from werkzeug.utils import secure_filename
 import controller
