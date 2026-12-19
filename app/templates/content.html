@@ -1,4 +1,4 @@
-{% extends './index.html' %}
+{% extends 'base.html' %}
 
 {% block body %}
 
@@ -50,9 +50,9 @@
                 {% for cls in image %}
                     <div class="col">
                         <div class="card shadow-sm">
-                            <img src="./static/image/{{cls[3]}}"class="rounded" alt="..." height="250px">
+                            <img src="{{ url_for('static', filename=cls.image) }}" class="rounded" alt="{{ cls.titulo }}" height="250px">
                             <div class="card-body">
-                                <p class="card-text">{{cls[4]}}</p>
+                                <p class="card-text">{{ cls.descripcion }}</p>
                             </div>
                         </div>
                     </div>

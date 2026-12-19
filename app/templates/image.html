@@ -1,4 +1,4 @@
-{% extends './index.html' %}
+{% extends 'base.html' %}
 
 {% block body %}
 <main>
@@ -15,21 +15,18 @@
         <div class="container">
             <div class="row">
                 <div class="col-sm-4">
-                    <select class="form-select" aria-label="Default select example" name="select-location" id="select-location">
-                        <option selected>Seleccione una ciudad</option>
-                        <option value="La Paz">La Paz</option>
-                        <option value="Cochabamba">Cochabamba</option>
-                        <option value="Pando">Pando</option>
-                        <option value="Sucre">Sucre</option>
-                        <option value="Oruro">Oruro</option>
-                        <option value="Tarija">Tarija</option>
-                        <option value="Beni">Beni</option>
-                        <option value="Potosi">Potosi</option>
-                    </select>
+                    <form method="get" action="{{ url_for('main.image') }}">
+                        <select class="form-select" aria-label="Filtrar por departamento" name="departamento" onchange="this.form.submit()">
+                            <option value="">Todos los departamentos</option>
+                            {% for d in departamentos %}
+                            <option value="{{ d }}" {% if d == departamento %}selected{% endif %}>{{ d }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
                 </div>
                 <div class="col-sm-8">
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                        <a href="{{ url_for('addimage') }}">
+                        <a href="{{ url_for('main.addimage') }}">
                             <button class="btn btn-success me-md-2" type="button">+ Agregar</button>
                         </a>
                     </div>
@@ -40,11 +37,11 @@
                 {% for cls in image %}
                     <div class="col">
                         <div class="card shadow-sm">
-                            <img src="./static/image/{{cls[3]}}"class="rounded" alt="..." height="250px">
+                            <img src="{{ url_for('static', filename=cls.image) }}" class="rounded" alt="{{ cls.titulo }}" height="250px">
                             <div class="card-body">
-                                <p class="card-text">{{cls[4]}}</p>
+                                <p class="card-text">{{ cls.descripcion }}</p>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <a href="{{url_for('viewPanel', id=cls[0])}}">
+                                    <a href="{{ url_for('main.viewPanel', id=cls.id) }}">
                                         <div class="btn-group">
                                             <button type="button" class="btn btn-sm btn-outline-secondary">Ver</button>
                                         </div>
@@ -53,6 +50,8 @@
                             </div>
                         </div>
                     </div>
+                {% else %}
+                    <p class="text-center text-muted">No hay imágenes{% if departamento %} en {{ departamento }}{% endif %}.</p>
                 {% endfor %}
             </div>
         </div>

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+    <br>
+    <div class="rom">
+        <br>
+        <h1>Agregar Imagen</h1>
+        <br>
+        <form action="{{ url_for('main.add') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="{{ csrf_token }}">
+
+            <div class="mb-3">
+                <label for="titulo" class="form-label">Titulo (*)</label>
+                <input type="text" class="form-control" id="titulo" placeholder="Titulo..." name="titulo" value="{{ form.titulo if form else '' }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="ciudad" class="form-label">Lugar (*)</label>
+                <select class="form-select" id="ciudad" name="ciudad" required>
+                    <option value="" disabled {% if not form %}selected{% endif %}>Escoja un lugar...</option>
+                    {% for l in lugares %}
+                    <option value="{{ l.etiqueta }}" {% if form and form.ciudad == l.etiqueta %}selected{% endif %}>{{ l.etiqueta }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Imagen (*) <small class="text-muted">png, jpg, webp o gif, máx. 5 MB</small></label>
+                <input class="form-control" type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,image/gif" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripcion (*)</label>
+                <textarea class="form-control" id="descripcion" rows="7" name="descripcion" required>{{ form.descripcion if form else '' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">Guardar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
