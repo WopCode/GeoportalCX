@@ -1,0 +1,19 @@
+name: geobolivia
+
+services:
+  gb-db:
+    image: mysql:8
+    container_name: gb-db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-geo_dev_pass}
+      MYSQL_DATABASE: iasgeo
+    ports:
+      - "3307:3306"
+    volumes:
+      - gb-db-data:/var/lib/mysql
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  gb-db-data:
